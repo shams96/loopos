@@ -1,65 +1,50 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-biolum-bg text-biolum-text flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+      {/* Bioluminescent Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-biolum-neon/10 blur-[120px] rounded-full pointer-events-none" />
+      
+      <div className="z-10 relative max-w-5xl w-full flex flex-col items-center">
+        <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight mb-6 bg-gradient-to-r from-biolum-text via-biolum-neon to-biolum-emerald text-transparent bg-clip-text drop-shadow-[0_0_15px_rgba(14,165,233,0.5)]">
+          LoopOS
+        </h1>
+        <p className="text-xl md:text-2xl text-biolum-muted max-w-3xl mb-12 leading-relaxed">
+          The AI-Native platform to transform Open Loop companies into <span className="text-biolum-emerald font-semibold drop-shadow-[0_0_8px_rgba(16,185,129,0.5)]">Closed Loop</span> organizations. Eliminate human middleware and enforce Queryable Legibility.
+        </p>
+        
+        <Link href="/dashboard" className="inline-block px-8 py-4 bg-biolum-text text-biolum-bg font-bold rounded-full text-lg transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(14,165,233,0.6)] cursor-pointer">
+          Initialize Spec-First Engine
+        </Link>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 w-full">
+          {[
+            {
+              title: "Pillar 1: Ingestion Layer",
+              desc: "Continuous collection of organizational exhaust via Model Context Protocol (MCP) integrations with Slack, Linear, and GitHub.",
+              color: "border-biolum-neon group-hover:shadow-[0_0_20px_rgba(14,165,233,0.4)]"
+            },
+            {
+              title: "Pillar 2: Reasoning Engine",
+              desc: "Autonomous detection of operational bottlenecks and drift using an Adaptive Graph of Thoughts mapped across a Vector Knowledge Graph.",
+              color: "border-biolum-purple group-hover:shadow-[0_0_20px_rgba(139,92,246,0.4)]"
+            },
+            {
+              title: "Pillar 3: Output Factory",
+              desc: "Spec-First Engineering workflow generating verifiable, mutation-tested implementations and organizational corrections autonomously.",
+              color: "border-biolum-emerald group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+            }
+          ].map((feature, i) => (
+            <div key={i} className={`group bg-biolum-card/60 backdrop-blur-xl border border-white/5 ${feature.color} p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2`} style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
+              <h2 className="text-2xl font-bold mb-4 text-white">{feature.title}</h2>
+              <p className="text-biolum-muted leading-relaxed">
+                {feature.desc}
+              </p>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
